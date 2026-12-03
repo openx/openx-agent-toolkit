@@ -107,7 +107,10 @@ for the whole brief:
   and 25 KB or more. Keep queries specific. Setting the search-mode filter to `OPENX_PROPRIETARY`
   returns OpenX segments only (the tool's description lists the filter keys). The category filter
   takes a row's `segment_category` label, such as `"Activities/Interests"`, not a dimension:
-  `["predefined"]` returns nothing.
+  `["predefined"]` returns nothing. For a non-US audience set the `countries` (e.g. `["DE"]`) or
+  `region` (e.g. `"EU"`) filter: without them, and with no place in the query, it searches US
+  segments only. Set both only when every country is in that region; a mismatch, or an unknown
+  code, returns no segments rather than an error, so an empty result there means check the codes.
 - `listSegmentsByCategory(category="predefined", search="<word>", limit=20, offset=0)` (or
   `category="direct"`) matches a word in the name or description. Use it when you know the word.
 

@@ -1,14 +1,14 @@
 {
   "backend": "deals-audiences",
-  "source_commit": "02a7edc41760cdd4b1ee1c8dabb5ec22eb99df43",
+  "source_commit": "10cf1417499b8894237abb1b3987f06f5ab6fc22",
   "files": [
     {
       "path": "docs/tools/deals-audiences.md",
-      "sha256": "b628dba77bd15787e855f1a4137d06f2ce6772d3e5761138c4f8fbe92131c2ba"
+      "sha256": "df8730986f1d0c6e59884dda008b9085299a9d7b1078fbdcb3315f05b4d29093"
     },
     {
       "path": "skills/openx-audience-build/SKILL.md",
-      "sha256": "fde3ae6161e1965f2397039465084d12e563e955b9d791e82230602b077143a1"
+      "sha256": "f8bd13bd1151a45fb59b60b0f2707716d7d1ace80699062f0a81c5c0e54fe946"
     },
     {
       "path": "skills/openx-audience-build/references/persona-playbook.md",
