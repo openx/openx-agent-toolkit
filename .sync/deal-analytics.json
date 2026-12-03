@@ -1,10 +1,10 @@
 {
   "backend": "deal-analytics",
-  "source_commit": "40c6c0a01caf581a695fd36bb5a4be7b6c311d77",
+  "source_commit": "730ccfb88a2bd4a621cc596770568a33d9d16f0a",
   "files": [
     {
       "path": "docs/tools/deal-analytics.md",
-      "sha256": "ef786348f2490a0474c65468179246781f6aaabefb68542dcba00fb6839c2a9b"
+      "sha256": "0b0636bb4e8b558a0af25a482210d7ba009dcae4d62b4da7b09c1139590b56fa"
     }
   ],
   "skills": []

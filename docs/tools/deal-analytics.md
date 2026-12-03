@@ -272,7 +272,7 @@ Returns:
   thirdPartyFeesConfig, thirdPartyRevenue, segmentPartnerPlatformShare,
   segmentPartnerRevenueMethod, curatedDealBuyerDiscountEnabled, isRebateDisabled.
 - DV360/sync/visibility flags: dv360InventoryPackage, enableDv360InventoryPackage,
-  pdpDoSync, pdpConfig, amazonDoSync, oldTtdSyncAllowed, synchronizedWith, isPubVisible,
+  pdpDoSync, pdpConfig, amazonDoSync, oldTtdSyncAllowed, synchronizedWith,
   isOaa, trackingEnabled, trackingPartnerId.
 - Salesforce linkage: brandSalesforceId, agencySalesforceId.
 
