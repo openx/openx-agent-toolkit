@@ -1,6 +1,6 @@
 {
   "backend": "deals-audiences",
-  "source_commit": "10cf1417499b8894237abb1b3987f06f5ab6fc22",
+  "source_commit": "257650696465f60624a6298961e08c6a8559485c",
   "files": [
     {
       "path": "docs/tools/deals-audiences.md",
@@ -52,7 +52,7 @@
     },
     {
       "path": "skills/openx-deal-troubleshooter/SKILL.md",
-      "sha256": "af7f4e374dcc31847c11d29cb9f8f2e462074ca6581a307ee46ef6c3fc7ac60a"
+      "sha256": "884ba1efa44eddccef42f8031e967ef11c623d4a3d857bbfc4ef1cf5c14cdd28"
     }
   ],
   "skills": [
@@ -72,7 +72,7 @@
       "name": "openx-deal-troubleshooter",
       "title": "Troubleshoot a deal",
       "description": "Troubleshoot OpenX deal performance end to end \u2014 health checks, funnel bottlenecks, bid-loss reasons, hourly spikes/drops, daily trends, dimension breakdowns, targeting inspection and audit-trail changes. Use whenever someone gives a deal code (OX-...) or deal name and asks why it's underdelivering, where the funnel leaks, why bids are losing (overall or by publisher, DSP, domain or bundle), what changed, how a deal is pacing, which targeting setting is throttling it, or wants a general \"deal health check\" \u2014 even if they don't name a specific tool. Also use to resolve an OX-... deal code to its numeric id when other OpenX tools need one.",
-      "version": "1.2.3"
+      "version": "1.3.0"
     },
     {
       "name": "openx-audience-build",
