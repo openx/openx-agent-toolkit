@@ -264,6 +264,7 @@ Products: OpenXSelect
 | `banner_and_video_discount` | number | no | The discount value applied to banner and video ad formats. |
 | `ctv_discount` | number | no | The discount value applied to connected TV (CTV) devices. |
 | `seat_ids` | list of string | no | Seat ids this discount applies to -- see createCuratedDealBuyerDiscount. |
+| `revision` | integer | no | The revision you last read. When given, the update fails if the discount changed since; without it, your change overwrites anything saved since you read it. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
 Returns: The updated Curated Deal Buyer Discount. Before calling this, tell the user exactly what will change and wait for their yes, unless they have said to go ahead without checking.
@@ -445,6 +446,7 @@ Products: OpenXSelect, OpenXControl
 | `pdp_config` | object | no | Configuration for PDP syncing with The Trade Desk. |
 | `curated_deal_buyer_discount_enabled` | boolean | no | Whether Curated Deal Buyer Discounts apply to this Deal. |
 | `expected_ad_category` | string | no | The Deal's sensitive category. Must be an `id` from optionsByPath(path="deal.custom_pricing_ad_category"), e.g. "Alcohol" or "Gambling (Online)". Only Exchange Package (XP) deals accept a value (pmp_deal_type "3", within Open Auction). Read the current value with getDeal first. |
+| `revision` | integer | no | The revision you last read. When given, the update fails if the deal changed since; without it, your change overwrites anything saved since you read it. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
 Returns: The updated Deal. Before calling this, tell the user exactly what will change and wait for their yes, unless they have said to go ahead without checking.
@@ -886,6 +888,7 @@ Products: OpenXSelect
 |---|---|---|---|
 | `id` | string | yes | The Pixel's id. |
 | `name` | string | yes | The new display name. |
+| `revision` | integer | no | The revision you last read. When given, the update fails if the pixel changed since; without it, your change overwrites anything saved since you read it. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
 Returns: The updated Pixel. Before calling this, tell the user exactly what will change and wait for their yes, unless they have said to go ahead without checking.
@@ -1098,6 +1101,7 @@ Products: OpenXSelect
 | `activation_threshold` | integer | no | Minimum matched-user count before the segment activates. |
 | `start_date` | string | no | The date when the segment starts (ISO 8601 timestamp). |
 | `end_date` | string | no | The date when the segment ends (ISO 8601 timestamp). |
+| `revision` | integer | no | The revision you last read. When given, the update fails if the segment changed since; without it, your change overwrites anything saved since you read it. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
 Returns: The updated RetargetingSegment. Before calling this, tell the user exactly what will change and wait for their yes, unless they have said to go ahead without checking.
