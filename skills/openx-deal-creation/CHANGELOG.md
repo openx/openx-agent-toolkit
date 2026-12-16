@@ -1,5 +1,10 @@
 # Changelog
 
+- **2.8.10**: OpenX's curated packages: Step 2 can pick one from `listPackages` (`is_curated`
+  "true"). A deal is built on your own copy (`createPackage` with its `targeting`, its
+  `url_targeting` and `cloned_from` set to its id), never on the curated package itself; a copy the
+  API refuses for its audience can't be used yet.
+
 - **2.8.7**: Hands off to `openx-audience-build`, the audience skill's name with the `openx-` prefix.
 
 - **2.8.6**: The tool-scope rule says the connector serves other tools with overlapping

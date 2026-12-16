@@ -3,7 +3,7 @@ name: openx-deal-creation
 description: Create a new OpenX XP deal (with its targeting package) through the OpenX MCP tools, including resolving format, device, channel and geo targeting ids, demand partners, the format/channel/device compatibility and targeting-blocking rules (CTV vs viewability/VTR, Banner/Native vs TV devices, App-only/Web-only blocks), and avoiding the backend pitfalls that make createDeal fail or leave orphaned packages. Use whenever someone asks to create, set up, build, or make a new deal in OpenX, even casually ("create me a new deal", "set up a test deal for a Zurich mobile banner", "make a deal for TTD"), or when someone asks which formats, devices, channels or quality thresholds (viewability, VTR) can be combined in a deal, what deal type or pricing (floor vs fixed price) a new deal gets, or when a deal creation attempt has failed and needs recovery.
 metadata:
   author: openx
-  version: 2.8.7
+  version: 2.8.10
   title: Create a deal
 license: "This Skill is provided by OpenX and is subject to change. It is provided “as is” for use with your OpenX account and is subject to the OpenXSelect Portal Terms of Service (https://select.openx.com/terms/). Actions taken using this Skill are made under your OpenX account and are your responsibility. Review all actions and outputs before relying on them."
 ---
@@ -38,7 +38,7 @@ packages.
    `compileAudienceDefinition`, `createAudience`, `createDeal`, `createDealForecastingJob`,
    `createPackage`, `getDeal`, `getDealForecastingJob`, `getDealTargetingConfiguration`,
    `getPackage`, `getPackageTargeting`, `getSkill`, `listAccountsForProduct`, `listAudiences`,
-   `listOptionPaths`, `listSegmentsByCategory`, `optionsByPath`, `reportDiagnostics`,
+   `listOptionPaths`, `listPackages`, `listSegmentsByCategory`, `optionsByPath`, `reportDiagnostics`,
    `searchDealAudienceSegmentsByPrompt`, `searchDealBundlesByPrompt`,
    `searchDealDomainsByPrompt`, `searchOptionsByPath`, `updateDeal`. A step that names a tool you
    cannot see means load it, never skip the step or substitute another tool.
@@ -123,7 +123,7 @@ Geo paths need a filter and a wildcard (`{"city": "zurich*"}`); see
 apps") is a content category, found with `searchOptionsByPath` on
 `deal.package.targeting.domain.categories_iab_v2` and a name filter; it is never a domain list, so
 do not reach for `searchDealDomainsByPrompt` for it. Websites, apps, exclusions, audiences, content
-categories and reusing another deal's package are in
+categories, reusing another deal's package and OpenX's curated packages are in
 [references/advanced-targeting.md](references/advanced-targeting.md). When unsure of a path, call
 `listOptionPaths`.
 
@@ -199,6 +199,9 @@ device_type_mobile | device_type_tv)`, then `buildPackageInput(name, targeting)`
   can get a cloned package then (`createPackage` with `cloned_from`). Make a separate package
   only when the targeting differs or the user says these deals must be editable independently.
 - Skip this step when reusing another deal's package.
+- **A curated package from OpenX's catalogue** (chosen in Step 2): create the package here from
+  the Step 3 targeting and the curated package's `url_targeting`, with `cloned_from` set to its
+  id, and pass the new package's id to the deal. A deal can't use the curated package itself.
 
 ## Step 7: Deal
 

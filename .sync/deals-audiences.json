@@ -1,10 +1,10 @@
 {
   "backend": "deals-audiences",
-  "source_commit": "c961df99ce2a0d13322875cffea5da723ac46579",
+  "source_commit": "b27a3c7c7f43d0b284db24b9630aa4e1052ce4b8",
   "files": [
     {
       "path": "docs/tools/deals-audiences.md",
-      "sha256": "a99e354db8cc623745595adab91a91051d77da7cb87217053e375c50ee4ed1c8"
+      "sha256": "af1be7b08ea7825d9df1c8a204d012200a30406d0e4e20429cea9bac953ac7d1"
     },
     {
       "path": "skills/openx-audience-build/SKILL.md",
@@ -24,19 +24,19 @@
     },
     {
       "path": "skills/openx-connection-guide/SKILL.md",
-      "sha256": "b7fa699db61392295b9e38155769ccd8ee31bc144ca32a4cc048d12403de7ebe"
+      "sha256": "613dc70ce181206df5f1e8e40ae11fa0e66cb294f979e6873f8179b141b91274"
     },
     {
       "path": "skills/openx-deal-creation/CHANGELOG.md",
-      "sha256": "bc9eab229ce5fa2250e178bb679cb331b8178312903d037e92b27b46aec17e9e"
+      "sha256": "0eaaa65b082411b8b27b48a7efd737db6e52acd47f249c3d079c489b0a71c74c"
     },
     {
       "path": "skills/openx-deal-creation/SKILL.md",
-      "sha256": "45063d3033a56ac991db8345d18cf8a6f794259cd540b36e90f71d61bcfac4b8"
+      "sha256": "602ed04224a379edf23e68fde3aa32e6a09369cd3a3b19c245936236a69db76e"
     },
     {
       "path": "skills/openx-deal-creation/references/advanced-targeting.md",
-      "sha256": "fb98b89a9194196559ac45f8d03009e2890b67e648bf7b098b16936fe9bfbca4"
+      "sha256": "941c0e5fe0f0bbeb7196837f5d07a5ca1896ea24c0ae932d15e49aa87f0ac56f"
     },
     {
       "path": "skills/openx-deal-creation/references/examples.md",
@@ -60,13 +60,13 @@
       "name": "openx-connection-guide",
       "title": "OpenX connection guide",
       "description": "Rules for every OpenX call: instances, accounts, errors, confirmation. Read before your first call.",
-      "version": "52258d3e"
+      "version": "a589d450"
     },
     {
       "name": "openx-deal-creation",
       "title": "Create a deal",
       "description": "Create a new OpenX XP deal (with its targeting package) through the OpenX MCP tools, including resolving format, device, channel and geo targeting ids, demand partners, the format/channel/device compatibility and targeting-blocking rules (CTV vs viewability/VTR, Banner/Native vs TV devices, App-only/Web-only blocks), and avoiding the backend pitfalls that make createDeal fail or leave orphaned packages. Use whenever someone asks to create, set up, build, or make a new deal in OpenX, even casually (\"create me a new deal\", \"set up a test deal for a Zurich mobile banner\", \"make a deal for TTD\"), or when someone asks which formats, devices, channels or quality thresholds (viewability, VTR) can be combined in a deal, what deal type or pricing (floor vs fixed price) a new deal gets, or when a deal creation attempt has failed and needs recovery.",
-      "version": "2.8.7"
+      "version": "2.8.10"
     },
     {
       "name": "openx-deal-troubleshooter",

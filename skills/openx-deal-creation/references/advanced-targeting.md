@@ -73,6 +73,24 @@ For "the same targeting as <deal>" or several deals sharing targeting, find the 
 `package_id` to `createDeal`. Explain that the deals share one setup, so a targeting change on one
 changes all of them. If the user wants them independent, build a new package.
 
+## A curated package from OpenX's catalogue
+
+OpenXSelect accounts can build deals on OpenX's curated packages: `listPackages` with the
+`is_curated` "true" filter lists them, `is_curated` true and `estimates` on each. Your accounts
+don't own them, so they are read-only, and a deal can't use one as its `package_id`: build the deal
+on your own copy.
+
+- Read it with `getPackageTargeting` and show its `targeting` and `url_targeting` in plain words.
+  That targeting, as it is or changed as the user asks, becomes the Step 3 targeting and goes
+  through the Step 1 rules and the Step 4 forecast like any other.
+- In Step 6, `createPackage` with that targeting, its `url_targeting` (the domain allowlist or
+  blocklist: left out, the copy silently loses it), the user's own `account_id` and `instance_uid`,
+  and `cloned_from` set to the curated package's id, then pass the new package's id to
+  `createDeal`. There is no clone tool.
+- If `createPackage` refuses its audience ("Cannot target Audience from different account"), that
+  curated package can't be used through the API yet: tell the user, and offer one without an
+  audience or a package of their own instead. Don't retry or drop the audience silently.
+
 ## Genre and content categories (IAB v2)
 
 - **Genre** (`instream_content.genre`) is part of the CTV Content Object category, blocked for
