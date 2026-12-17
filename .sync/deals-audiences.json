@@ -1,10 +1,10 @@
 {
   "backend": "deals-audiences",
-  "source_commit": "b27a3c7c7f43d0b284db24b9630aa4e1052ce4b8",
+  "source_commit": "9091475a27116a66019dffda707b87ceec193d88",
   "files": [
     {
       "path": "docs/tools/deals-audiences.md",
-      "sha256": "af1be7b08ea7825d9df1c8a204d012200a30406d0e4e20429cea9bac953ac7d1"
+      "sha256": "112119ed80204a153acb5b25b5b2630bdad99fb04a777b0d5b0d61445f837781"
     },
     {
       "path": "skills/openx-audience-build/SKILL.md",

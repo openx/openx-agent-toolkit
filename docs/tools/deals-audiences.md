@@ -481,7 +481,7 @@ Products: OpenXSelect, OpenXControl
 | `entity` | string | yes | The entity whose fields to list. |
 | `prefix` | string | no | Only list paths at or under this one, e.g. "package". |
 
-Returns: One entry per selectable path: path, type (e.g. "BigInt!", "[String!]") and description. A path that leads back to a type already above it is listed but not expanded again.
+Returns: One entry per path your account can select: path, type (e.g. "BigInt!", "[String!]") and description. A path that leads back to a type already above it is listed but not expanded again.
 
 ## exports
 
