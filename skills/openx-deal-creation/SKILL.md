@@ -3,7 +3,7 @@ name: openx-deal-creation
 description: Create a new OpenX XP deal (with its targeting package) through the OpenX MCP tools, including resolving format, device, channel and geo targeting ids, demand partners, the format/channel/device compatibility and targeting-blocking rules (CTV vs viewability/VTR, Banner/Native vs TV devices, App-only/Web-only blocks), and avoiding the backend pitfalls that make createDeal fail or leave orphaned packages. Use whenever someone asks to create, set up, build, or make a new deal in OpenX, even casually ("create me a new deal", "set up a test deal for a Zurich mobile banner", "make a deal for TTD"), or when someone asks which formats, devices, channels or quality thresholds (viewability, VTR) can be combined in a deal, what deal type or pricing (floor vs fixed price) a new deal gets, or when a deal creation attempt has failed and needs recovery.
 metadata:
   author: openx
-  version: 2.8.10
+  version: 2.8.11
   title: Create a deal
 license: "This Skill is provided by OpenX and is subject to change. It is provided “as is” for use with your OpenX account and is subject to the OpenXSelect Portal Terms of Service (https://select.openx.com/terms/). Actions taken using this Skill are made under your OpenX account and are your responsibility. Review all actions and outputs before relying on them."
 ---
@@ -19,9 +19,9 @@ Every mutation here creates or changes real objects in the account the caller is
 Create every deal **Paused**, and confirm with the user before Step 6 creates anything.
 
 This skill creates a deal with its package and, when the deal targets one, its audience. If the
-request needs any other kind of object alongside the deal, tell the user that part is not supported
-here and ask whether to create the deal on its own. Never stand in for it with more deals or
-packages.
+request needs another kind of object alongside the deal, check `listSkills` for a skill that builds
+it and follow that one; if none does, tell the user that part is not supported here and ask whether
+to create the deal on its own. Never stand in for it with more deals or packages.
 
 ## Before you start
 
@@ -38,7 +38,7 @@ packages.
    `compileAudienceDefinition`, `createAudience`, `createDeal`, `createDealForecastingJob`,
    `createPackage`, `getDeal`, `getDealForecastingJob`, `getDealTargetingConfiguration`,
    `getPackage`, `getPackageTargeting`, `getSkill`, `listAccountsForProduct`, `listAudiences`,
-   `listOptionPaths`, `listPackages`, `listSegmentsByCategory`, `optionsByPath`, `reportDiagnostics`,
+   `listOptionPaths`, `listPackages`, `listSegmentsByCategory`, `listSkills`, `optionsByPath`, `reportDiagnostics`,
    `searchDealAudienceSegmentsByPrompt`, `searchDealBundlesByPrompt`,
    `searchDealDomainsByPrompt`, `searchOptionsByPath`, `updateDeal`. A step that names a tool you
    cannot see means load it, never skip the step or substitute another tool.
@@ -251,8 +251,9 @@ DSP, and the exclusions applied (MFA always, below-average quality domains when 
 - Offer next steps: buyer seats, a forecast, switching the deal on (Step 8). If this was a
   test, offer to remove it with `archiveDeal`, and only do it on the user's explicit yes.
 - Delivery questions ("why isn't it spending") belong to `openx-deal-troubleshooter` (fetch it
-  with `getSkill` if it is not loaded); a new or paused deal has no delivery yet. Buying on the
-  deal is outside these skills: give the user the `OX-...` code and stop.
+  with `getSkill` if it is not loaded); a new or paused deal has no delivery yet. To buy on the
+  deal, check `listSkills` for a skill that does and pass it the `OX-...` code; if none does,
+  give the user the code and stop.
 
 ## When something fails
 

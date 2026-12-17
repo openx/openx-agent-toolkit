@@ -1,14 +1,14 @@
 {
   "backend": "deals-audiences",
-  "source_commit": "9091475a27116a66019dffda707b87ceec193d88",
+  "source_commit": "0d88e8e91219a329e6799e310073309e0b6d95b1",
   "files": [
     {
       "path": "docs/tools/deals-audiences.md",
-      "sha256": "112119ed80204a153acb5b25b5b2630bdad99fb04a777b0d5b0d61445f837781"
+      "sha256": "d1defd41b98350d5808052da886c26b5d51aad9fd5c9a0336427d45d6b77d37b"
     },
     {
       "path": "skills/openx-audience-build/SKILL.md",
-      "sha256": "f8bd13bd1151a45fb59b60b0f2707716d7d1ace80699062f0a81c5c0e54fe946"
+      "sha256": "c58af50b5e382dcf7e4679f1e2bd2e0a81315a9f105ee66f957a28fbc4da685e"
     },
     {
       "path": "skills/openx-audience-build/references/persona-playbook.md",
@@ -24,15 +24,15 @@
     },
     {
       "path": "skills/openx-connection-guide/SKILL.md",
-      "sha256": "613dc70ce181206df5f1e8e40ae11fa0e66cb294f979e6873f8179b141b91274"
+      "sha256": "e640cbee86f6fe416602e2d12363f775f82a6dd3d757b58fd1b483f1b1ff5281"
     },
     {
       "path": "skills/openx-deal-creation/CHANGELOG.md",
-      "sha256": "0eaaa65b082411b8b27b48a7efd737db6e52acd47f249c3d079c489b0a71c74c"
+      "sha256": "9a41c0e9e8d0ab6f64615eca5e4eef7c8a7d4a514894980162de2d1749054a38"
     },
     {
       "path": "skills/openx-deal-creation/SKILL.md",
-      "sha256": "602ed04224a379edf23e68fde3aa32e6a09369cd3a3b19c245936236a69db76e"
+      "sha256": "ae19cf13846286e1bce35d18084f08aeee161fcc08c86095bbe7c9e4aa09580b"
     },
     {
       "path": "skills/openx-deal-creation/references/advanced-targeting.md",
@@ -52,7 +52,7 @@
     },
     {
       "path": "skills/openx-deal-troubleshooter/SKILL.md",
-      "sha256": "884ba1efa44eddccef42f8031e967ef11c623d4a3d857bbfc4ef1cf5c14cdd28"
+      "sha256": "4a2400a9e06b605c6fefd9b460fd2dc71945a9bd7a46b5c59561060ce070edbb"
     }
   ],
   "skills": [
@@ -60,25 +60,25 @@
       "name": "openx-connection-guide",
       "title": "OpenX connection guide",
       "description": "Rules for every OpenX call: instances, accounts, errors, confirmation. Read before your first call.",
-      "version": "a589d450"
+      "version": "63d71c5e"
     },
     {
       "name": "openx-deal-creation",
       "title": "Create a deal",
       "description": "Create a new OpenX XP deal (with its targeting package) through the OpenX MCP tools, including resolving format, device, channel and geo targeting ids, demand partners, the format/channel/device compatibility and targeting-blocking rules (CTV vs viewability/VTR, Banner/Native vs TV devices, App-only/Web-only blocks), and avoiding the backend pitfalls that make createDeal fail or leave orphaned packages. Use whenever someone asks to create, set up, build, or make a new deal in OpenX, even casually (\"create me a new deal\", \"set up a test deal for a Zurich mobile banner\", \"make a deal for TTD\"), or when someone asks which formats, devices, channels or quality thresholds (viewability, VTR) can be combined in a deal, what deal type or pricing (floor vs fixed price) a new deal gets, or when a deal creation attempt has failed and needs recovery.",
-      "version": "2.8.10"
+      "version": "2.8.11"
     },
     {
       "name": "openx-deal-troubleshooter",
       "title": "Troubleshoot a deal",
       "description": "Troubleshoot OpenX deal performance end to end \u2014 health checks, funnel bottlenecks, bid-loss reasons, hourly spikes/drops, daily trends, dimension breakdowns, targeting inspection and audit-trail changes. Use whenever someone gives a deal code (OX-...) or deal name and asks why it's underdelivering, where the funnel leaks, why bids are losing (overall or by publisher, DSP, domain or bundle), what changed, how a deal is pacing, which targeting setting is throttling it, or wants a general \"deal health check\" \u2014 even if they don't name a specific tool. Also use to resolve an OX-... deal code to its numeric id when other OpenX tools need one.",
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     {
       "name": "openx-audience-build",
       "title": "Build an audience",
       "description": "Build, size, price and activate an OpenXSelect audience through the OpenX MCP tools - turn a plain-language description of who a campaign should reach into segments, a compiled definition, a reach estimate, a price, a saved audience and an export you can check on. Use when asked to find, build, size, estimate, price, create, edit or activate an audience in OpenXSelect, to turn a persona or RFP audience brief into a targetable audience, to answer \"how many people are X in Y\", or to check whether an audience has finished publishing. For the deal that will target the audience (publishers, domains, apps, geo of the ad request), use openx-deal-creation instead.",
-      "version": "1.3.1"
+      "version": "1.3.2"
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Changelog
 
+- **2.8.11**: Names no other skill for objects beyond the deal: checks `listSkills` for one that
+  builds them, so the skill reads the same for every account.
 - **2.8.10**: OpenX's curated packages: Step 2 can pick one from `listPackages` (`is_curated`
   "true"). A deal is built on your own copy (`createPackage` with its `targeting`, its
   `url_targeting` and `cloned_from` set to its id), never on the curated package itself; a copy the

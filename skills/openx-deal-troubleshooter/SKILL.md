@@ -3,7 +3,7 @@ name: openx-deal-troubleshooter
 description: Troubleshoot OpenX deal performance end to end — health checks, funnel bottlenecks, bid-loss reasons, hourly spikes/drops, daily trends, dimension breakdowns, targeting inspection and audit-trail changes. Use whenever someone gives a deal code (OX-...) or deal name and asks why it's underdelivering, where the funnel leaks, why bids are losing (overall or by publisher, DSP, domain or bundle), what changed, how a deal is pacing, which targeting setting is throttling it, or wants a general "deal health check" — even if they don't name a specific tool. Also use to resolve an OX-... deal code to its numeric id when other OpenX tools need one.
 metadata:
   author: openx
-  version: 1.3.0
+  version: 1.4.0
   title: Troubleshoot a deal
   synced_from: 4e97458418c1429d91e7c65d34493ec3bebf2fc4
 license: "This Skill is provided by OpenX and is subject to change. It is provided “as is” for use with your OpenX account and is subject to the OpenXSelect Portal Terms of Service (https://select.openx.com/terms/). Actions taken using this Skill are made under your OpenX account and are your responsibility. Review all actions and outputs before relying on them."
@@ -34,7 +34,7 @@ Use this skill to diagnose deal delivery using the OpenX MCP tools. Your goal is
    session, and search the connector's tools by the exact name for any that is not:
    `getDeal`, `getDealAnalytics`, `getDealAudittrailChanges`, `getDealFunnelConversions`,
    `getDealMetricsByDay`, `getDealMetricsByDimension`, `getDealNrtMetrics`,
-   `getDealTargetingConfiguration`, `getSkill`, `listDeals`, `lossReasonAnalysis`,
+   `getDealTargetingConfiguration`, `getSkill`, `listDeals`, `listSkills`, `lossReasonAnalysis`,
    `reportDiagnostics`, `searchOptionsByPath`. A step that names a tool you cannot see means
    load it, never skip the step or substitute another tool.
 3. **Two families of tools.** The deal analytics tools (`getDealAnalytics` and the others named
@@ -66,7 +66,7 @@ If the resolved deal has `is_direct_deal: true`, another organization (its publi
 
 ### Deals only
 
-This skill diagnoses deals. If the user names something other than a deal, say this skill covers deals only and stop.
+This skill diagnoses deals. If the user names something other than a deal, check `listSkills` for a skill that covers it and follow that one with `getSkill`; if none does, say this skill covers deals only and stop.
 
 ### No Technical Language
 

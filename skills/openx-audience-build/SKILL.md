@@ -3,7 +3,7 @@ name: openx-audience-build
 description: Build, size, price and activate an OpenXSelect audience through the OpenX MCP tools - turn a plain-language description of who a campaign should reach into segments, a compiled definition, a reach estimate, a price, a saved audience and an export you can check on. Use when asked to find, build, size, estimate, price, create, edit or activate an audience in OpenXSelect, to turn a persona or RFP audience brief into a targetable audience, to answer "how many people are X in Y", or to check whether an audience has finished publishing. For the deal that will target the audience (publishers, domains, apps, geo of the ad request), use openx-deal-creation instead.
 metadata:
   author: openx
-  version: 1.3.1
+  version: 1.3.2
   title: Build an audience
 license: "This Skill is provided by OpenX and is subject to change. It is provided “as is” for use with your OpenX account and is subject to the OpenXSelect Portal Terms of Service (https://select.openx.com/terms/). Actions taken using this Skill are made under your OpenX account and are your responsibility. Review all actions and outputs before relying on them."
 ---
@@ -35,7 +35,7 @@ activating starts an export that takes hours, so confirm with the user before St
    `activateAudience`, `archiveAudience`, `compileAudienceDefinition`, `createAudience`,
    `estimateAudience`, `explainAudienceDefinition`, `getAudience`, `getAudiencePricing`,
    `getAudienceReachReport`, `getExport`, `getSegment`, `getSkill`, `listAccountsForProduct`,
-   `listExportsByAudienceId`, `listProviders`, `listSegmentsByCategory`,
+   `listExportsByAudienceId`, `listProviders`, `listSegmentsByCategory`, `listSkills`,
    `optionsByPath`, `reportDiagnostics`, `searchDealAudienceSegmentsByPrompt`, `searchOptionsByPath`,
    `updateAudience`.
    A step that names a tool you cannot see means load it, never skip the step or substitute
@@ -228,8 +228,9 @@ Targeting the audience is the next job, and another skill covers it. Say which, 
 
 - a curated deal: `getSkill("openx-deal-creation")`. The package targets the audience by id; a deal
   created before the audience reaches `exported` waits in `Publishing` and starts on its own.
-- anything else: these skills do not cover it. Tell the user the audience is saved, give its id,
-  say that attaching it to anything other than a curated deal is not supported here, and stop.
+- anything else: check `listSkills` for the skill that builds it. If none does, tell the user the
+  audience is saved, give its id, say that attaching it to anything else is not supported here,
+  and stop.
 
 Publishers, domains, apps and the location of the ad request are set there, not here.
 
