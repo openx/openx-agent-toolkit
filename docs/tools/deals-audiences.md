@@ -41,7 +41,7 @@ Returns: The account, its parent, up to 100 child accounts and up to 100 Sites. 
 
 ### listAccounts
 
-Page through the accounts you can see, a few fields each: id, instance_uid, name, kind, status and parent_id. The rows are small, so a few hundred fit in one call. To list or count the accounts directly below a network, pass its id as parent_id and page until a page holds fewer than limit accounts. To find an account by name, use searchOptionsByPath with path "account"; for one account with its parent, children and Sites, getAccount; for the accounts you can create a product's objects in, listAccountsForProduct.
+Page through the accounts you can see. Without `fields`, a few fields each: id, instance_uid, name, kind, status and parent_id, so a few hundred fit in one call. Pass `fields` to choose what each account carries instead. To list or count the accounts directly below a network, pass its id as parent_id and page until a page holds fewer than limit accounts. To find an account by name, use searchOptionsByPath with path "account"; for one account with its parent, children and Sites, getAccount; for the accounts you can create a product's objects in, listAccountsForProduct.
 
 Products: OpenXSelect, OpenXControl
 
@@ -53,9 +53,10 @@ Products: OpenXSelect, OpenXControl
 | `kind` | string | no | Only accounts of this kind, e.g. "PUBLISHER". |
 | `filters` | list of object (name, op, val) | no | Field filters, combined with AND. Each filter has exactly the keys "name", "op" and "val", e.g. {"name": "name", "op": "_contains", "val": ["news"]}. op is a SearchFilterOp name such as "_eq" or "_in", never a symbol such as "==". val is always a list, even for one value: ["123"], not "123". name is an account field that holds a plain value, such as name, status or parent_id. A filter on any other field is refused. |
 | `sort` | string | no | An account field to sort by, as for filters; prefix with "-" for descending, e.g. "-modified_date". Omit it to keep the default order. |
+| `fields` | list of string | no | The account fields to return, as dot paths relative to the account, e.g. ["name", "currency", "parent.name"]. Some fields belong to one kind of account (a network's organization_type, a publisher's sellers_json): rows of other kinds come back without them. A path ending on an object returns its plain fields. id and instance_uid always come back. listEntityFields(entity="account") lists every path and says which kinds have it. With fields, limit is at most 200. Rows times selected fields is held to 2,000 values per call. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: {"accounts": [...]}, the accounts between offset and offset + limit.
+Returns: {"accounts": [...]}, the accounts between offset and offset + limit, each with the default fields or only those asked for.
 
 ## audiences
 
@@ -480,7 +481,7 @@ Products: OpenXSelect, OpenXControl
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `entity` | string | yes | The entity whose fields to list. |
-| `prefix` | string | no | Only list paths at or under this one, e.g. "package"; the full listing for a large entity runs to about 220 paths. |
+| `prefix` | string | no | Only list paths at or under this one, e.g. "package"; the full listing for a large entity runs to about 240 paths. |
 
 Returns: One entry per path your account can select: path, type (e.g. "BigInt!", "[String!]") and description. A path that leads back to a type already above it is listed but not expanded again.
 
@@ -580,11 +581,12 @@ Products: OpenXSelect, OpenXControl
 |---|---|---|---|
 | `limit` | integer | yes | The number of lists to return, 1 to 1,000. |
 | `offset` | integer | yes | The offset from the first list. |
-| `sort` | string | no | Field to sort by, prefixed with "-" for descending, e.g. "-created_date". |
 | `filters` | list of object (name, op, val) | no | Field filters, combined with AND. Each filter has exactly the keys "name", "op" and "val", e.g. {"name": "name", "op": "_contains", "val": ["News"]}. op is a SearchFilterOp name such as "_eq" or "_in", never a symbol such as "==". val is always a list, even for one value. Filterable fields: id, account_id, type_full ("inventorylist_domain" or "inventorylist_bundle"), name, description, values, created_date, modified_date, is_archived. To find the lists that hold an item, filter {"name": "values", "op": "_has", "val": ["example.com"]}. Archived lists are left out unless a filter {"name": "is_archived", "op": "_eq", "val": ["true"]} asks for them. |
+| `sort` | string | no | Field to sort by, prefixed with "-" for descending, e.g. "-created_date". |
+| `fields` | list of string | no | The inventory list fields to return, as dot paths relative to the list, e.g. ["name", "type_full"]. id and instance_uid always come back. A list's items (values) can't be selected here; read them with getInventoryList. listEntityFields(entity="inventory_list") lists every path. With fields, limit is at most 200. Rows times selected fields is held to 2,000 values per call. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: A page of inventory lists without their items.
+Returns: {"inventoryLists": [...]}, without their items. Without fields, each list has the fields above; with fields, only the fields asked for.
 
 ### updateInventoryList · **mutation**
 
