@@ -823,7 +823,7 @@ Returns: The updated Package. Before calling this, tell the user exactly what wi
 
 ### archivePixel · **mutation**
 
-Archive a Pixel.
+Archive a Pixel. Fires sent to it afterwards no longer count. The archive is refused while a retargeting segment that isn't archived uses the pixel, in an include or an exclude clause, whatever the segment's status. The refusal says "Pixel cannot be deleted because a retargeting segment references it". List those segments with listRetargetingSegments, type_full "segment_retargeting" and the filter {"name": "pixels", "op": "_is_superset", "val": ["[{\"id\": \"<pixel id>\"}]"]}. Removing the pixel from a segment changes who that segment targets or suppresses, so show the user those segments and get their go-ahead before changing any of them.
 
 Products: OpenXSelect
 
@@ -836,7 +836,7 @@ Returns: The archived Pixel's id. Before calling this, tell the user exactly wha
 
 ### createPixel · **mutation**
 
-Create a new Pixel, the site tag that records one standard event. Its id is minted by the server and goes into the tag URL. Retargeting segments are built from Pixels: pass the new id as pixel_id in createRetargetingSegment's clauses.
+Create a new Pixel, the site tag that records one standard event. Its id is minted by the server and goes into the tag URL, which the result returns as tag_url. Retargeting segments are built from Pixels: pass the new id as pixel_id in createRetargetingSegment's clauses.
 
 Products: OpenXSelect
 
@@ -847,11 +847,11 @@ Products: OpenXSelect
 | `account_id` | string | no | The account to create the Pixel under. Defaults to the caller's account when omitted. Use an id from listAccountsForProduct or a searchOptionsByPath "account" result. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The created Pixel with its id, account_id, name, event_type, and timestamps. Before calling this, tell the user exactly what will change and wait for their yes, unless they have said to go ahead without checking.
+Returns: The created Pixel with its id, account_id, name, event_type and timestamps, and its tag_url. A new pixel's health is awaiting_first_fire; getPixel reads it once the tag is live, and a first fire can take up to an hour to show. Before calling this, tell the user exactly what will change and wait for their yes, unless they have said to go ahead without checking.
 
 ### getPixel
 
-Fetch a single Pixel by its id.
+Fetch a single Pixel by its id, with its health and its tag URL.
 
 Products: OpenXSelect
 
@@ -860,11 +860,11 @@ Products: OpenXSelect
 | `id` | string | yes | The Pixel's id. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The Pixel. An unknown id is a not-found error; pass instance_uid when the pixel lives on another instance.
+Returns: The Pixel and its tag_url. health is the pixel's fire activity. status is awaiting_first_fire (never fired), active (last fire within 7 days), no_recent_activity (7 to 30 days ago) or inactive (more than 30 days ago). fire_count_30d and fire_count_24h count raw validated fires, not users, page views or conversions. observed_events lists the event types the pixel has received, each with its 30-day fire count. daily_fire_counts gives the fires per UTC day for the last 30 days, leaving out days without fires. health is null when fire data for the pixel's account isn't available to you, which says nothing about whether it fires. An unknown id is a not-found error; pass instance_uid when the pixel lives on another instance.
 
 ### listPixels
 
-List Pixels, the site tags an advertiser places to record events such as a page view or an add-to-cart.
+List Pixels, the site tags an advertiser places to record events such as a page view or an add-to-cart, with each pixel's health: whether it fires and how often.
 
 Products: OpenXSelect
 
@@ -877,7 +877,7 @@ Products: OpenXSelect
 | `sort` | string | no | Sort the results by a field name, e.g. "created_date". |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: A page of Pixels with id, account_id, name, event_type, and timestamps.
+Returns: A page of Pixels with id, account_id, name, event_type, timestamps and health. health is the pixel's fire activity. status is awaiting_first_fire (never fired), active (last fire within 7 days), no_recent_activity (7 to 30 days ago) or inactive (more than 30 days ago). fire_count_30d and fire_count_24h count raw validated fires, not users, page views or conversions. first_fire_at and last_fire_at are null before the first fire. health is null when fire data for the pixel's account isn't available to you, which says nothing about whether it fires.
 
 ### updatePixel · **mutation**
 
@@ -1024,7 +1024,7 @@ Returns: The RoutedSegment. An unknown id is a not-found error; pass instance_ui
 
 ### listRetargetingSegments
 
-List routed Segments (predefined or retargeting). Omitting type_full preserves the upstream default source selection.
+List routed Segments (predefined or retargeting). Omitting type_full preserves the upstream default source selection. To find the retargeting segments that use a pixel, pass type_full "segment_retargeting" and the filter {"name": "pixels", "op": "_is_superset", "val": ["[{\"id\": \"<pixel id>\"}]"]}. It matches a segment with an include or exclude clause on that pixel, under any event. Each segment's signals say which clauses use the pixel and with what lookback.
 
 Products: OpenXSelect
 
@@ -1033,6 +1033,8 @@ Products: OpenXSelect
 | `limit` | integer | yes | The number of segments to return, 1 to 1,000. |
 | `offset` | integer | yes | The offset from the first segment. |
 | `type_full` | string | no | Explicitly select a source: "segment_predefined" or "segment_retargeting". |
+| `filters` | list of object (name, op, val) | no | Field filters, combined with AND. Each filter has exactly the keys "name", "op" and "val", e.g. {"name": "name", "op": "_contains", "val": ["Acme"]}. op is a SearchFilterOp name such as "_eq" or "_in", never a symbol such as "==". val is always a list, even for one value. Retargeting segments take name, status, disposition, created_date, modified_date and pixels; a filter on a field they don't know is ignored, not refused. pixels takes "_is_superset" with a JSON array of {"id", "event_type"} entries as strings; give only "id" to match any event. Predefined segments take the fields of searchOptionsByPath(path="segment"). Archived segments are left out unless a filter names is_archived. |
+| `sort` | string | no | Field to sort by, prefixed with "-" for descending, e.g. "-created_date". It takes the fields filters takes. Omit it to keep the default order. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
 Returns: A page of RoutedSegments (PredefinedSegment or RetargetingSegment).
