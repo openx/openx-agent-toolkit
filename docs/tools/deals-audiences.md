@@ -37,7 +37,7 @@ Products: OpenXSelect, OpenXControl
 | `id` | string | yes | The account's numeric id. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The account, its parent, up to 100 child accounts and up to 100 Sites. When there are more, `more` says so and names the tool that pages them all. An unknown id is a not-found error; pass instance_uid when the account lives on another instance.
+Returns: The account, its parent, up to 100 child accounts and up to 100 Sites. When there are more, `more` says so and names the tool that pages them all. An unknown id is a not-found error. An account on another instance you can see is read there, and instance_note names the instance_uid to pass on every later call about it.
 
 ### listAccounts
 
@@ -392,7 +392,7 @@ Products: OpenXSelect, OpenXControl
 | `id` | string | yes | The Deal's numeric id or uid, or its display code (usually OX-..., the value the UI and Slack carry). A display code costs one extra lookup through the deal list, and a code shared by several deals (a grouped deal) is refused with the candidates named, since it does not identify one. The numeric id is what listDeals, searchOptionsByPath and createDeal return. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The Deal. An id or code no deal carries is a not-found error (for a mistyped code it lists the codes that nearly match), and a deal on another instance is a "Wrong instance" error naming the instance_uid to pass. package.targeting.rendering_context carries the format the deal buys: ad_placement.val is BANNER, VIDEO or CTV, with distribution_channel and device_type alongside. For the package's full targeting (geo, audience, viewability, block lists) call getPackageTargeting(package.id). is_direct_deal is true for a deal another organization owns that you see read-only, as its named buyer or partner. Its package then carries the whole targeting and url_targeting, since getPackageTargeting cannot read that package. A direct deal can't be changed, and the deal analytics tools don't cover it.
+Returns: The Deal. An id or code no deal carries is a not-found error (for a mistyped code it lists the codes that nearly match). A deal on another instance you can see is read there, and instance_note names the instance_uid to pass on every later call about it. package.targeting.rendering_context carries the format the deal buys: ad_placement.val is BANNER, VIDEO or CTV, with distribution_channel and device_type alongside. For the package's full targeting (geo, audience, viewability, block lists) call getPackageTargeting(package.id). is_direct_deal is true for a deal another organization owns that you see read-only, as its named buyer or partner. Its package then carries the whole targeting and url_targeting, since getPackageTargeting cannot read that package. A direct deal can't be changed, and the deal analytics tools don't cover it.
 
 ### getDealForecastingJob
 
@@ -569,7 +569,7 @@ Products: OpenXSelect, OpenXControl
 | `id` | string | yes | The list's numeric id. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The list with its values and revision. An unknown or archived id is a not-found error; a list on another instance is a "Wrong instance" error naming the instance_uid to pass.
+Returns: The list with its values and revision. An unknown or archived id is a not-found error. A list on another instance you can see is read there, and instance_note names the instance_uid to pass on every later call about it.
 
 ### listInventoryLists
 
@@ -766,7 +766,7 @@ Products: OpenXSelect, OpenXControl
 | `id` | string | yes | The Package's id. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The Package. An unknown id is a not-found error, and a package on another instance is a "Wrong instance" error naming the instance_uid to pass. targeting.rendering_context carries ad_placement (BANNER, VIDEO or CTV), distribution_channel and device_type; the rest of the targeting document is not returned here. To see or change the full targeting (geo, audience, viewability, content, block lists) use getPackageTargeting.
+Returns: The Package. An unknown id is a not-found error. A package on another instance you can see is read there, and instance_note names the instance_uid to pass on every later call about it. targeting.rendering_context carries ad_placement (BANNER, VIDEO or CTV), distribution_channel and device_type; the rest of the targeting document is not returned here. To see or change the full targeting (geo, audience, viewability, content, block lists) use getPackageTargeting.
 
 ### getPackageTargeting
 
@@ -779,7 +779,7 @@ Products: OpenXSelect, OpenXControl
 | `id` | string | yes | The Package's id. For a deal's package, use the `package.id` getDeal returns. |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The package's id, instance_uid, targeting (every dimension: rendering_context, geographic, audience, content, domain, viewability, video, technographic, metacategory, instream_content, app_inventory, brand_safety, contextual_segment, custom, retargeting_segment, and the operators) and url_targeting. Contextual segments are only in contextual_segment: custom never carries the ctx_ variables behind them. An unknown id is a not-found error, and a package on another instance is a "Wrong instance" error naming the instance_uid to pass. Documents can be large when a block list carries many domains. A direct deal's package (is_direct_deal) is not readable here; getDeal returns its whole targeting.
+Returns: The package's id, instance_uid, targeting (every dimension: rendering_context, geographic, audience, content, domain, viewability, video, technographic, metacategory, instream_content, app_inventory, brand_safety, contextual_segment, custom, retargeting_segment, and the operators) and url_targeting. Contextual segments are only in contextual_segment: custom never carries the ctx_ variables behind them. An unknown id is a not-found error. A package on another instance you can see is read there, and instance_note names the instance_uid to pass on every later call about it. Documents can be large when a block list carries many domains. A direct deal's package (is_direct_deal) is not readable here; getDeal returns its whole targeting.
 
 ### listPackages
 

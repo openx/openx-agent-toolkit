@@ -1,10 +1,10 @@
 {
   "backend": "deals-audiences",
-  "source_commit": "0365b1b6c806141a2e473b6c73bb6f655303c945",
+  "source_commit": "3c4e5cea1ae667e209ae391bf02295526956582e",
   "files": [
     {
       "path": "docs/tools/deals-audiences.md",
-      "sha256": "454ffd574b3f844746bd5cb22e39be709533fc8d2521ae5c48d5387066c9ac3e"
+      "sha256": "28db19dacadc6464982c635c68005238fe2a3de87c082a17efb290085357553b"
     },
     {
       "path": "skills/openx-audience-build/SKILL.md",
@@ -24,7 +24,7 @@
     },
     {
       "path": "skills/openx-connection-guide/SKILL.md",
-      "sha256": "e640cbee86f6fe416602e2d12363f775f82a6dd3d757b58fd1b483f1b1ff5281"
+      "sha256": "132635e2a27eb01e3b3b0b98f0344dc615fb8e10e3497ab5a5f46b1076909d18"
     },
     {
       "path": "skills/openx-deal-creation/CHANGELOG.md",
@@ -60,7 +60,7 @@
       "name": "openx-connection-guide",
       "title": "OpenX connection guide",
       "description": "Rules for every OpenX call: instances, accounts, errors, confirmation. Read before your first call.",
-      "version": "63d71c5e"
+      "version": "5a70cf76"
     },
     {
       "name": "openx-deal-creation",
