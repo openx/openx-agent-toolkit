@@ -1022,7 +1022,7 @@ Products: OpenXSelect
 | `type_full` | string | no | Explicitly select a source: "segment_predefined" or "segment_retargeting". |
 | `instance_uid` | string | no | The OpenX instance to operate in. Defaults to the instance your credential authenticated against; pass it only to work in a different one. Any id argument must come from that same instance. |
 
-Returns: The RoutedSegment. An unknown id is a not-found error; pass instance_uid when the segment lives on another instance.
+Returns: The RoutedSegment. An unknown id is a not-found error; pass instance_uid when the segment lives on another instance. A RetargetingSegment carries audience_size: the distinct users matching its clauses, from an hourly build. Null means the build has not counted it yet (a segment created since the last run), not zero members.
 
 ### listRetargetingSegments
 
